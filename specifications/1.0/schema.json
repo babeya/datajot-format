@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DataJot 1.0 manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "createdAt", "producer", "scope", "counts", "files"],
+  "properties": {
+    "format": {"const": "datajot"},
+    "formatVersion": {"const": "1.0"},
+    "createdAt": {"$ref": "#/$defs/instant"},
+    "producer": {"type": "string"},
+    "scope": {"const": "local"},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categories",
+        "units",
+        "subunits",
+        "series",
+        "visualizations",
+        "thresholds",
+        "bounds",
+        "charts",
+        "chartSeries",
+        "chartAxes",
+        "measurements"
+      ],
+      "properties": {
+        "categories": {"$ref": "#/$defs/count"},
+        "units": {"$ref": "#/$defs/count"},
+        "subunits": {"$ref": "#/$defs/count"},
+        "series": {"$ref": "#/$defs/count"},
+        "visualizations": {"$ref": "#/$defs/count"},
+        "thresholds": {"$ref": "#/$defs/count"},
+        "bounds": {"$ref": "#/$defs/count"},
+        "charts": {"$ref": "#/$defs/count"},
+        "chartSeries": {"$ref": "#/$defs/count"},
+        "chartAxes": {"$ref": "#/$defs/count"},
+        "measurements": {"$ref": "#/$defs/count"}
+      }
+    },
+    "files": {"type": "array", "items": {"$ref": "#/$defs/file"}}
+  },
+  "$defs": {
+    "ref": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,62}(?![\\s\\S])"},
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "instant": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z(?![\\s\\S])"
+    },
+    "int64": {"type": "integer", "minimum": -9223372036854775808, "maximum": 9223372036854775807},
+    "count": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "real": {"type": "number", "minimum": -1.7976931348623157e+308, "maximum": 1.7976931348623157e+308},
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "key", "name", "descriptionText", "colorHex", "iconName", "order", "nullCollections"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "key": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "name": {"type": "string"},
+          "descriptionText": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "colorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "iconName": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "order": {"$ref": "#/$defs/int64"},
+          "nullCollections": {"type": "array", "items": {"enum": ["series", "charts"]}, "uniqueItems": true}
+        }
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "id", "key", "baseUnit", "title", "nullCollections"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "key": {"type": "string"},
+          "baseUnit": {"type": "string"},
+          "title": {"type": "string"},
+          "nullCollections": {
+            "type": "array",
+            "items": {"enum": ["chartAxisPreferences", "subUnits", "series"]},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "subunits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "id", "key", "title", "abbreviation", "factor", "unitRef"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "key": {"type": "string"},
+          "title": {"type": "string"},
+          "abbreviation": {"type": "string"},
+          "factor": {"$ref": "#/$defs/real"},
+          "unitRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]}
+        }
+      }
+    },
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "id",
+          "key",
+          "name",
+          "descriptionText",
+          "unit",
+          "aggregationMethod",
+          "iconName",
+          "colorHex",
+          "precision",
+          "displaySubUnitKeys",
+          "chartType",
+          "defaultView",
+          "categoryRef",
+          "unitRef",
+          "visualizationRef",
+          "measurementsFile",
+          "nullCollections"
+        ],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "key": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "name": {"type": "string"},
+          "descriptionText": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "unit": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "aggregationMethod": {"enum": ["average", "sum", "last", "min", "max"]},
+          "iconName": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "colorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "precision": {"$ref": "#/$defs/int64"},
+          "displaySubUnitKeys": {"anyOf": [{"type": "array", "items": {"type": "string"}}, {"type": "null"}]},
+          "chartType": {"enum": ["line", "area", "bar", "point", null]},
+          "defaultView": {"enum": ["chart", "measures", null]},
+          "categoryRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "unitRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "visualizationRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "measurementsFile": {"type": "string", "pattern": "^measurements/[a-z][a-z0-9-]{0,62}\\.jsonl(?![\\s\\S])"},
+          "nullCollections": {
+            "type": "array",
+            "items": {"enum": ["entries", "chartSeries", "chartAxisPreferences"]},
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "id",
+          "primaryStatisticRawValue",
+          "key",
+          "label",
+          "showAverage",
+          "showMedian",
+          "showMax",
+          "showMin",
+          "showSum",
+          "showCount",
+          "showAverageOnChart",
+          "showMedianOnChart",
+          "showMaxOnChart",
+          "showMinOnChart",
+          "autoScaleYAxis",
+          "includesEmptyAggregates",
+          "emptyAggregateFillStrategyRawValue",
+          "thresholdAxisLabelDisplayMode",
+          "averageColorHex",
+          "medianColorHex",
+          "maxColorHex",
+          "minColorHex",
+          "sumColorHex",
+          "countColorHex",
+          "nullCollections"
+        ],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "primaryStatisticRawValue": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "key": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "label": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "showAverage": {"type": "boolean"},
+          "showMedian": {"type": "boolean"},
+          "showMax": {"type": "boolean"},
+          "showMin": {"type": "boolean"},
+          "showSum": {"type": "boolean"},
+          "showCount": {"type": "boolean"},
+          "showAverageOnChart": {"type": "boolean"},
+          "showMedianOnChart": {"type": "boolean"},
+          "showMaxOnChart": {"type": "boolean"},
+          "showMinOnChart": {"type": "boolean"},
+          "autoScaleYAxis": {"type": "boolean"},
+          "includesEmptyAggregates": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "emptyAggregateFillStrategyRawValue": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "thresholdAxisLabelDisplayMode": {"enum": ["value", "label", "valueAndLabel", null]},
+          "averageColorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "medianColorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "maxColorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "minColorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "sumColorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "countColorHex": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "nullCollections": {"type": "array", "items": {"enum": ["thresholds", "yAxisBounds", "series"]}, "uniqueItems": true}
+        }
+      }
+    },
+    "thresholds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "id", "operatorType", "value", "label", "colorHex", "order", "visualizationRef"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "operatorType": {"enum": [">=", ">", "<=", "<"]},
+          "value": {"$ref": "#/$defs/real"},
+          "label": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "colorHex": {"type": "string"},
+          "order": {"$ref": "#/$defs/int64"},
+          "visualizationRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]}
+        }
+      }
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "id", "lowerBound", "upperBound", "granularity", "visualizationRef", "chartAxisRef"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "lowerBound": {"anyOf": [{"$ref": "#/$defs/real"}, {"type": "null"}]},
+          "upperBound": {"anyOf": [{"$ref": "#/$defs/real"}, {"type": "null"}]},
+          "granularity": {"enum": ["day", "hour", "week", "month", "raw", null]},
+          "visualizationRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "chartAxisRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]}
+        }
+      }
+    },
+    "charts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "id",
+          "name",
+          "createdAt",
+          "updatedAt",
+          "showsLegend",
+          "showsAxes",
+          "densityRawValue",
+          "categoryRef",
+          "nullCollections"
+        ],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "name": {"type": "string"},
+          "createdAt": {"$ref": "#/$defs/instant"},
+          "updatedAt": {"$ref": "#/$defs/instant"},
+          "showsLegend": {"type": "boolean"},
+          "showsAxes": {"type": "boolean"},
+          "densityRawValue": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "categoryRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "nullCollections": {"type": "array", "items": {"enum": ["series", "axisPreferences"]}, "uniqueItems": true}
+        }
+      }
+    },
+    "chartSeries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "id",
+          "chartRef",
+          "sourceRef",
+          "sourceID",
+          "order",
+          "automaticStyleIndex",
+          "isVisibleByDefault",
+          "labelOverride",
+          "chartTypeOverrideRawValue",
+          "styleIndexOverride",
+          "lineWidthOverride",
+          "showAverage",
+          "showMedian",
+          "showMax",
+          "showMin",
+          "showSum",
+          "showCount",
+          "showAverageOnChart",
+          "showMedianOnChart",
+          "showMaxOnChart",
+          "showMinOnChart"
+        ],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "chartRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "sourceRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "sourceID": {"$ref": "#/$defs/uuid"},
+          "order": {"$ref": "#/$defs/int64"},
+          "automaticStyleIndex": {"$ref": "#/$defs/int64"},
+          "isVisibleByDefault": {"type": "boolean"},
+          "labelOverride": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "chartTypeOverrideRawValue": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "styleIndexOverride": {"anyOf": [{"$ref": "#/$defs/int64"}, {"type": "null"}]},
+          "lineWidthOverride": {"anyOf": [{"$ref": "#/$defs/real"}, {"type": "null"}]},
+          "showAverage": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showMedian": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showMax": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showMin": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showSum": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showCount": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showAverageOnChart": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showMedianOnChart": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showMaxOnChart": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "showMinOnChart": {"anyOf": [{"type": "boolean"}, {"type": "null"}]}
+        }
+      }
+    },
+    "chartAxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "id",
+          "chartRef",
+          "unitRef",
+          "sourceRef",
+          "unitID",
+          "sourceID",
+          "positionOverrideRawValue",
+          "displaySubunitKey",
+          "boundsSubunitKey",
+          "autoScaleYAxis",
+          "nullCollections"
+        ],
+        "properties": {
+          "ref": {"$ref": "#/$defs/ref"},
+          "id": {"$ref": "#/$defs/uuid"},
+          "chartRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "unitRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "sourceRef": {"anyOf": [{"$ref": "#/$defs/ref"}, {"type": "null"}]},
+          "unitID": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+          "sourceID": {"anyOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+          "positionOverrideRawValue": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "displaySubunitKey": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "boundsSubunitKey": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+          "autoScaleYAxis": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+          "nullCollections": {"type": "array", "items": {"enum": ["bounds"]}, "uniqueItems": true}
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "value"],
+      "properties": {"date": {"$ref": "#/$defs/instant"}, "value": {"$ref": "#/$defs/real"}}
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "bytes": {"$ref": "#/$defs/count"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
+      }
+    }
+  }
+}

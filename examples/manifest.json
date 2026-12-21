@@ -1,0 +1,97 @@
+{
+  "format": "datajot",
+  "formatVersion": "1.0",
+  "createdAt": "2026-01-03T08:00:00Z",
+  "producer": "DataJot Format example generator",
+  "scope": "local",
+  "counts": {
+    "categories": 1,
+    "units": 1,
+    "subunits": 1,
+    "series": 3,
+    "visualizations": 1,
+    "thresholds": 1,
+    "bounds": 2,
+    "charts": 1,
+    "chartSeries": 3,
+    "chartAxes": 1,
+    "measurements": 6
+  },
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 1665,
+      "sha256": "d6f0a675ba0ced98c8479e57943cbe4ccd6c934699fc53a80c7a2ce6e4cfe418"
+    },
+    {
+      "path": "bounds.json",
+      "bytes": 422,
+      "sha256": "3b6cf846fff89c9562db6e1605bab6bb1a88374bc9f29916f85faca0b6696501"
+    },
+    {
+      "path": "categories.json",
+      "bytes": 190,
+      "sha256": "d034fd9633edefa4175832e1d05d6b5d6a1b181bb847a65403edaa98c669e5ed"
+    },
+    {
+      "path": "chartAxes.json",
+      "bytes": 397,
+      "sha256": "8cdc48a7d70532147b3ecd51a171fb26ea255956e4067e60d6a8cf5625a50cd6"
+    },
+    {
+      "path": "chartSeries.json",
+      "bytes": 1964,
+      "sha256": "21a6c2c78e40d018ba37accf90a9aa41eb12c40fa256ac63e3ae8184aa91471a"
+    },
+    {
+      "path": "charts.json",
+      "bytes": 344,
+      "sha256": "e633fb7d80f36a1066d255b9a0788cb37a8bc478103616a2abfd949bd03b7885"
+    },
+    {
+      "path": "measurements/_unassigned.jsonl",
+      "bytes": 61,
+      "sha256": "95f11b2cf346fb9373c635730df989cdf04912d95367c36f223aaf3365320b8c"
+    },
+    {
+      "path": "measurements/outside.jsonl",
+      "bytes": 96,
+      "sha256": "5b9d057bfa72d5276afeb8cf87da7abf7c1294bc97d56e8e245e1f897eaee5ec"
+    },
+    {
+      "path": "measurements/room.jsonl",
+      "bytes": 160,
+      "sha256": "8b75cb20d8acbb23e6d07a47773112c9107e74591eb18850c741ca9368a73b95"
+    },
+    {
+      "path": "measurements/workshop.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "series.json",
+      "bytes": 1628,
+      "sha256": "f9bb2cafc4ceaccd456029a719cb9be95a213474d87f958e1778c317549abe7a"
+    },
+    {
+      "path": "subunits.json",
+      "bytes": 199,
+      "sha256": "b4e07c1a5031ec3b6034058fdbc32d40f471f732e95e4c53d189ee8f4b026cfe"
+    },
+    {
+      "path": "thresholds.json",
+      "bytes": 225,
+      "sha256": "13387593d19991ea0320a3ec6660906e7093ef42399483ee04922e38c2a34aa1"
+    },
+    {
+      "path": "units.json",
+      "bytes": 190,
+      "sha256": "dfb79b1b5c23384ccd6b333c8939ffaf05ae891fbd4582ca0f43e52dd1fd66dc"
+    },
+    {
+      "path": "visualizations.json",
+      "bytes": 796,
+      "sha256": "646ce45672900df0e1a6c5f242cd24acff57d9acb7855d02897b230d3e5ab464"
+    }
+  ]
+}
